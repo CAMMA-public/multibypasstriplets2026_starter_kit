@@ -89,7 +89,7 @@ def discover_frame_records(videos_dir: Path) -> list[FrameRecord]:
 
 
 def find_records() -> list[FrameRecord]:
-    root = DATA_DIR / "MultiBypassT40"
+    root = DATA_DIR / "MultiBypass-4C-T40"
     videos_dir = root / "videos"
     labels_dir = root / "label_files_challenge"
     if labels_dir.exists():

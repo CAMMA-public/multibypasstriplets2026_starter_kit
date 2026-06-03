@@ -29,7 +29,7 @@ The expected mounted input layout is:
 
 ```text
 /data/
-└── MultiBypassT40/
+└── MultiBypass-4C-T40/
     ├── videos/
     │   └── C1V1/
     │       ├── 000000.jpg

@@ -1,4 +1,4 @@
-# Dataset Label Format (MultiBypassT40)
+# Dataset Label Format (MultiBypass-4C-T40)
 
 We follow the JSON label format to create pytorch datasets. Each video has a corresponding JSON file with frame-level metadata and annotations.
 

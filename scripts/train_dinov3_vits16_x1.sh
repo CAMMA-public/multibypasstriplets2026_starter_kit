@@ -14,8 +14,8 @@ python main.py \
     --dataset.test_fold 1 \
     --dataset.batch_size 4 \
     --dataset.video_dir_prefix data \
-    --dataset.video_path MultiBypassT40/videos \
-    --dataset.label_path MultiBypassT40/label_files_challenge \
+    --dataset.video_path MultiBypass-4C-T40/videos \
+    --dataset.label_path MultiBypass-4C-T40/label_files_challenge \
     --dataset.img_height 224 \
     --dataset.img_width 224 \
     --dataset.sampling_percentage 1.0 \

@@ -20,8 +20,8 @@ class MultiByPassT40(torch.utils.data.Dataset):
             config: Dict[str, Any],
             test_fold: int = 1,
             video_dir_prefix: str = 'videos',
-            video_path: str = 'MultiBypassT40/videos',
-            label_path: str = 'MultiBypassT40/labels',
+            video_path: str = 'MultiBypass-4C-T40/videos',
+            label_path: str = 'MultiBypass-4C-T40/labels',
             img_size: tuple[int, int] = (224, 224),
             split: str = 'train',
             aug = None):

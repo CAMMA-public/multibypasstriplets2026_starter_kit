@@ -48,7 +48,7 @@ Expected layout:
 ```text
 multibypasstriplets2026_starter_kit/
 ├── data/
-│   └── MultiBypassT40/
+│   └── MultiBypass-4C-T40/
 │       ├── videos/
 │       └── label_files_challenge/
 ├── main.py
