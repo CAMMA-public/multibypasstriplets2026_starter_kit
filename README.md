@@ -79,6 +79,18 @@ bash scripts/eval_dinov3_vits16_x1.sh <your_runname> <your_expname>
 ```
 Evaluation metrics follow the definitions in [Nwoye et al. (2022)](https://arxiv.org/pdf/2204.05235), and the metric implementation is adapted from [CAMMA-public/ivtmetrics](https://github.com/CAMMA-public/ivtmetrics) using `torchmetrics`.
 
+## 📤 Docker Submission
+
+A self-contained Docker submission template is provided in [docker/](docker/). It contains a `Dockerfile`, an inference-only `main.py`, a serialized model artifact under `docker/checkpoints/`, a toy dataset, and an example prediction file.
+
+You can either download the [self-contained submission template zip](https://github.com/CAMMA-public/multibypasstriplets2026_starter_kit/releases/download/v0.1.0/multibypass_docker_submission_template.zip) from the [v0.1.0 release](https://github.com/CAMMA-public/multibypasstriplets2026_starter_kit/releases/tag/v0.1.0), or clone this repository and download the model artifact into `docker/checkpoints/` yourself:
+
+```bash
+mkdir -p docker/checkpoints && wget -O docker/checkpoints/multibypass_dinov3_vits16_bs128_triplet_torchscript.pt https://github.com/CAMMA-public/multibypasstriplets2026_starter_kit/releases/download/v0.1.0/multibypass_dinov3_vits16_bs128_triplet_torchscript.pt
+```
+
+For more details, see [docker/README.md](docker/README.md).
+
 ## 📁 Key Files
 
 - [main.py](main.py): train + validation flow
@@ -93,6 +105,7 @@ Evaluation metrics follow the definitions in [Nwoye et al. (2022)](https://arxiv
 multibypasstriplets2026_starter_kit/
 ├── assets/                      # Challenge figure and static assets
 ├── dataset/                     # Dataset loaders and transforms
+├── docker/                      # Self-contained Docker submission template
 ├── models/                      # Model definitions and builders
 ├── scripts/                     # Ready-to-run train shell scripts
 ├── utils/                       # Args, metrics, helpers, mappings

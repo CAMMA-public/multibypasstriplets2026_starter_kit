@@ -1,0 +1,51 @@
+{
+  "images": [
+    {
+      "id": 0,
+      "raw_id": 2850,
+      "file_name": "000000.jpg",
+      "width": 224,
+      "height": 224,
+      "fps": 25,
+      "phase_label": 0,
+      "phase_label_name": "preparation"
+    },
+    {
+      "id": 1,
+      "raw_id": 2875,
+      "file_name": "000001.jpg",
+      "width": 224,
+      "height": 224,
+      "fps": 25,
+      "phase_label": 0,
+      "phase_label_name": "preparation"
+    }
+  ],
+  "annotations": [
+    {
+      "image_id": 0,
+      "raw_id": 2850,
+      "category_id": 11,
+      "instrument_id": 0,
+      "verb_id": 1,
+      "target_id": 4,
+      "classnames": {
+        "triplet": "grasper,retract,liver",
+        "instrument": "grasper",
+        "verb": "retract",
+        "target": "liver"
+      },
+      "iscrowd": 0
+    }
+  ],
+  "categories": {
+    "phase": [{"id": 0, "name": "preparation"}],
+    "instrument": [{"id": 0, "name": "grasper"}],
+    "verb": [{"id": 1, "name": "retract"}],
+    "target": [{"id": 4, "name": "liver"}],
+    "triplet": [{"id": 11, "name": "grasper,retract,liver"}]
+  },
+  "metadata": {
+    "source": "toy example for docker submission format"
+  }
+}
