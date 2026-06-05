@@ -1,5 +1,5 @@
 # Lock CUDA version to 11.8 for compatibility with the test server
-FROM nvidia/cuda:11.8.0-runtime-ubuntu20.04
+FROM nvidia/cuda:11.8.0-runtime-ubuntu22.04
 
 # Avoid interactive prompts during package installation
 ENV DEBIAN_FRONTEND=noninteractive
@@ -9,13 +9,9 @@ ENV PYTHONUNBUFFERED=1
 
 # Install Python
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        software-properties-common curl ca-certificates \
-    && add-apt-repository ppa:deadsnakes/ppa \
-    && apt-get update && apt-get install -y --no-install-recommends \
-        python3.10 python3.10-distutils \
-    && curl -sS https://bootstrap.pypa.io/get-pip.py | python3.10 \
-    && ln -sf /usr/bin/python3.10 /usr/local/bin/python \
-    && ln -sf /usr/local/bin/pip /usr/local/bin/pip3 \
+        python3 python3-pip ca-certificates \
+    && ln -sf /usr/bin/python3 /usr/local/bin/python \
+    && ln -sf /usr/bin/pip3 /usr/local/bin/pip \
     && rm -rf /var/lib/apt/lists/*
 
 # Install dependencies

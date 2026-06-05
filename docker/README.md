@@ -66,11 +66,11 @@ The submission directory is intended to be self-contained and can be compressed 
 - `main.py`: inference entry point.
 - `checkpoints/`: serialized model artifact used directly by `main.py`.
 
-The Dockerfile only enforce the cuda 11.8 constraint for compatibility with the test server, please refer to below example:
+The Dockerfile enforces CUDA 11.8 compatibility with the test server. It uses the Ubuntu 22.04 CUDA image so Python 3.10 is available from the default apt repositories:
 
 ```dockerfile
 # Lock CUDA version to 11.8 for compatibility with the test server
-FROM nvidia/cuda:11.8.0-runtime-ubuntu20.04
+FROM nvidia/cuda:11.8.0-runtime-ubuntu22.04
 
 # Avoid interactive prompts during package installation
 ENV DEBIAN_FRONTEND=noninteractive
@@ -80,13 +80,9 @@ ENV PYTHONUNBUFFERED=1
 
 # Install Python
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        software-properties-common curl ca-certificates \
-    && add-apt-repository ppa:deadsnakes/ppa \
-    && apt-get update && apt-get install -y --no-install-recommends \
-        python3.10 python3.10-distutils \
-    && curl -sS https://bootstrap.pypa.io/get-pip.py | python3.10 \
-    && ln -sf /usr/bin/python3.10 /usr/local/bin/python \
-    && ln -sf /usr/local/bin/pip /usr/local/bin/pip3 \
+        python3 python3-pip ca-certificates \
+    && ln -sf /usr/bin/python3 /usr/local/bin/python \
+    && ln -sf /usr/bin/pip3 /usr/local/bin/pip \
     && rm -rf /var/lib/apt/lists/*
 
 # Install dependencies
@@ -116,10 +112,8 @@ cd docker
 sudo docker build -t multibypass-submission .
 
 # Run the container locally with the toy dataset
-DATA_PATH=$PWD/toy_data
-RES_PATH=$PWD/results
-mkdir -p $RES_PATH
-sudo docker run --rm --gpus all -v $DATA_PATH:/data:ro -v $RES_PATH:/results multibypass-submission
+DATA_PATH=$PWD/toy_data RES_PATH=$PWD/results && mkdir -p "$RES_PATH" && sudo docker run --rm --gpus all -v "$DATA_PATH":/data:ro -v "$RES_PATH":/results multibypass-submission
+
 ```
 
 In this command, `DATA_PATH` and `RES_PATH` are only used by Docker on the host machine. The code inside the container still reads from `/data` and writes to `/results`.
@@ -127,10 +121,7 @@ In this command, `DATA_PATH` and `RES_PATH` are only used by Docker on the host 
 For a CPU-only smoke test:
 
 ```bash
-DATA_PATH=$PWD/toy_data
-RES_PATH=$PWD/results
-mkdir -p $RES_PATH
-sudo docker run --rm -e DEVICE=cpu -v $DATA_PATH:/data:ro -v $RES_PATH:/results multibypass-submission
+DATA_PATH=$PWD/toy_data RES_PATH=$PWD/results && mkdir -p "$RES_PATH" && sudo docker run --rm -e DEVICE=cpu -v "$DATA_PATH":/data:ro -v "$RES_PATH":/results multibypass-submission
 ```
 
 ---

@@ -47,9 +47,11 @@ def select_device() -> torch.device:
 def build_model(device: torch.device) -> torch.jit.ScriptModule:
     if not MODEL_PATH.exists():
         raise FileNotFoundError(f"Model artifact not found: {MODEL_PATH}")
-    model = torch.jit.load(str(MODEL_PATH), map_location=device)
+    model = torch.jit.load(str(MODEL_PATH), map_location="cpu")
+    model = model.to(device)
     model.eval()
     print(f"Loaded model artifact: {MODEL_PATH}")
+    print(f"Using device: {device}")
     return model
 
 
